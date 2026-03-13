@@ -217,15 +217,77 @@ void editClass(struct st_class* c[], int csize){
 
 int applyMyClasses(int my[], int msize, struct st_class* c[], int csize){
 
+    struct st_class* p;
 
+    int flag = 0;
+    int find = 0;
+    int code = 0;
+    int addmore = 0;
 
+	while(1) {
+
+        
+        
+        printf(">> Enter a class code > ");
+        scanf("%d", &code);
+
+        for(int i = 0; i < csize; i++) {
+            if(c[i]->code == code) {
+                flag = 1;
+                find = i;
+            }
+        }
+
+        for(int i = 0; i < msize; i++){
+            if(my[i] == code) {
+                flag = 2;
+            }
+        }
+
+        if(flag == 0){
+            printf("No such code of class.\n");
+        }
+        else if(flag == 2) {
+            printf("Duplicate code.\n");
+            flag = 0;
+        }
+        else {
+            printf("> [%d] %s [credits %d - %s]\n",c[find]->code, c[find]->name, c[find]->unit, kname[c[find]->grading-1]);
+            my[msize++] = code;
+            flag = 0;
+
+            printf(">> Add more?(1:Yes 2:No) > ");
+            scanf("%d",&addmore);
+            if(addmore == 2) {
+                break;
+            }
+            else {
+                addmore = 0;
+            }
+        }
+    }
+    
 	
-	return 0;
+	return msize;
 }
 
 void printMyClasses(int my[], int msize, struct st_class* c[], int csize){
+    
+    int total_credit = 0; 
+
+    for(int i = 0; i < msize; i++) {
+
+        for(int j = 0; j < csize; j++){
+            if(my[i] == c[j]->code) {
+                printf("%d. [%d] %s [credits %d - %s]\n", i + 1, c[j]->code, c[j]->name, c[j]->unit, kname[c[j]->grading-1]);
+                total_credit += c[j]->unit;
+            }
+
+        }
 
 
+    }
+    printf("All : %d credits", total_credit);
 	
 
 }
