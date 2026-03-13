@@ -1,4 +1,5 @@
 // Enter your student ID and Fullname
+// 22100311 박진우
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -135,9 +136,29 @@ int addNewClass(struct st_class* c[], int csize){
 // You must complete this function.
 
 	struct st_class* p = (struct st_class*)malloc(sizeof(struct st_class));
+    int flag = 0;
+    
+    while(1) {
 
-	printf(">> code number > ");
-	scanf("%d", &(p->code));
+        printf(">> code number > ");
+        scanf("%d", &(p->code));
+
+        for(int i = 0; i < csize; i++) {
+            if(c[i]->code == p->code) {
+                flag = 1;
+            }
+        }
+
+        if(flag == 1){
+            printf("Code duplicated! Retry.\n");
+            flag = 0;
+        }
+        else {
+            flag = 0;
+            break;
+        }
+    }
+
 	printf(">> class name > ");
 	scanf("%s", p->name);
 	printf(">> credits > ");
