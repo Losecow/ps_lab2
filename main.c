@@ -225,8 +225,6 @@ int applyMyClasses(int my[], int msize, struct st_class* c[], int csize){
     int addmore = 0;
 
 	while(1) {
-
-        
         
         printf(">> Enter a class code > ");
         scanf("%d", &code);
@@ -282,19 +280,41 @@ void printMyClasses(int my[], int msize, struct st_class* c[], int csize){
                 printf("%d. [%d] %s [credits %d - %s]\n", i + 1, c[j]->code, c[j]->name, c[j]->unit, kname[c[j]->grading-1]);
                 total_credit += c[j]->unit;
             }
-
         }
-
-
     }
-    printf("All : %d credits", total_credit);
-	
+
+    printf("All : %d credits\n", total_credit);
 
 }
 
 void saveMyClass(int my[], int msize, struct st_class* c[], int csize){
 
+    FILE* file;
+	file = fopen("my_classes.txt", "w");
 
+    int total_credit = 0; 
+    int total_gradeclass = 0;
+    int total_pfclass = 0;
 
-	
+    fprintf(file, "My Classes\n");
+
+    for(int i = 0; i < msize; i++) {
+
+        for(int j = 0; j < csize; j++){
+            if(my[i] == c[j]->code) {
+                fprintf(file, "%d. [%d] %s [credits %d - %s]\n", i + 1, c[j]->code, c[j]->name, c[j]->unit, kname[c[j]->grading-1]);
+                total_credit += c[j]->unit;
+                if(strcmp(kname[c[j]->grading-1] ,"P/F")) {
+                    total_pfclass++;
+                }
+                else {
+                    total_gradeclass++;
+                }
+            }
+        }
+    }
+
+    fprintf(file, "All : %d classes, %d credits (A+~F %d credits, P/F %d credits) ",msize, total_credit, total_pfclass, total_gradeclass);
+
+	fclose(file);
 }

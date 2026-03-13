@@ -18,4 +18,4 @@
 304 Capstone1 2 2
 309 ComputerVision 3 1
 401 Capstone1 4 1
-55555 55555 55555 1
+55555 34 3 1
