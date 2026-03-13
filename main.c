@@ -173,21 +173,40 @@ int addNewClass(struct st_class* c[], int csize){
 void editClass(struct st_class* c[], int csize){
 	struct st_class* p;
 	int code;
-	printf(">> Enter a code of class > ");
-	scanf("%d", &code);
+    int flag = 0;
+    int find = 0;
+    
+	while(1) {
+        
+        printf(">> Enter a code of class > ");
+        scanf("%d", &code);
 
-	
+        for(int i = 0; i < csize; i++) {
+            if(c[i]->code == code) {
+                flag = 1;
+                find = i;
+            }
+        }
+
+        if(flag == 0){
+            printf("No such class.\n");
+            flag = 0;
+        }
+        else {
+            flag = 0;
+            break;
+        }
+    }
 	// You must complete this section.
 
-
 	
-	printf("> Current: [%d] %s [credits %d - %s]\n",p->code, p->name, p->unit, kname[p->grading-1]);
+	printf("> Current: [%d] %s [credits %d - %s]\n",c[find]->code, c[find]->name, c[find]->unit, kname[c[find]->grading-1]);
 	printf("> Enter new class name > ");
-	scanf("%s", p->name);
+	scanf("%s", c[find]->name);
 	printf("> Enter new credits > ");
-	scanf("%d", &(p->unit));
+	scanf("%d", &(c[find]->unit));
 	printf("> Enter new grading(1:Grade, 2: P/F) > ");
-	scanf("%d", &(p->grading));
+	scanf("%d", &(c[find]->grading));
 
 	printf("> Modified.\n");
 
