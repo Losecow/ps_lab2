@@ -1,5 +1,4 @@
 My Classes
-1. [3] 3 [credits 3 - A+~F]
-2. [101] C [credits 3 - A+~F]
-3. [102] CodingStudio [credits 1 - P/F]
-All : 3 classes, 7 credits (A+~F 2 credits, P/F 1 credits) 
+1. [103] HowToGoHome [credits 1 - P/F]
+2. [102] CodingStudio [credits 1 - P/F]
+All : 2 classes, 2 credits (A+~F 0 credits, P/F 2 credits) 
